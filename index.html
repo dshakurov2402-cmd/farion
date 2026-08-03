@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <style>
+        /* Базовые настройки из предыдущего шага */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #0f0f0f; color: #ffffff; overflow-x: hidden; }
+
+        header { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background-color: #0f0f0f; position: fixed; width: 100%; top: 0; z-index: 100; border-bottom: 1px solid #272727; }
+        .logo-container { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .logo-text { font-size: 24px; font-weight: bold; letter-spacing: -1px; }
+        .logo-text span { color: #ff0000; }
+        
+        .search-bar { display: flex; align-items: center; flex-grow: 1; max-width: 600px; margin: 0 40px; }
+        .search-bar input { width: 100%; padding: 10px 20px; border-radius: 20px 0 0 20px; border: 1px solid #303030; background-color: #121212; color: white; outline: none; }
+        .search-btn { padding: 10px 20px; border-radius: 0 20px 20px 0; border: 1px solid #303030; background-color: #222222; color: white; cursor: pointer; }
+        
+        .profile-icons { display: flex; gap: 20px; align-items: center; }
+        .profile-icons span { cursor: pointer; }
+        .profile-icons span:hover { color: #aaaaaa; }
+        .avatar { width: 32px; height: 32px; border-radius: 50%; background-color: #ff0000; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; }
+
+        .main-container { display: flex; margin-top: 60px; }
+        .sidebar { width: 240px; background-color: #0f0f0f; height: calc(100vh - 60px); position: fixed; padding-top: 10px; }
+        .nav-item { display: flex; align-items: center; gap: 20px; padding: 12px 20px; cursor: pointer; border-radius: 10px; margin: 0 10px; }
+        .nav-item:hover { background-color: #272727; }
+        
+        .content { margin-left: 240px; padding: 20px; width: 100%; }
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        
+        /* === НОВЫЙ CSS ДЛЯ ОКНА ЗАГРУЗКИ === */
+        
+        /* Затемнение фона */
+        .modal-overlay {
+            display: none; /* Скрыто по умолчанию */
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center; align-items: center;
+        }
+
+        /* Само окно */
+        .upload-modal {
+            background-color: #212121;
+            padding: 30px;
+            border-radius: 12px;
+            width: 400px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .upload-modal h2 { margin-bottom: 20px; border-bottom: 1px solid #3d3d3d; padding-bottom: 10px; }
+        
+        .close-btn {
+            position: absolute; top: 20px; right: 20px;
+            cursor: pointer; background: none; border: none; color: white;
+        }
+        .close-btn:hover { color: #ff0000; }
+
+        /* Форма внутри окна */
+        .upload-form { display: flex; flex-direction: column; gap: 15px; }
+        .upload-form label { font-size: 14px; color: #aaaaaa; }
+        .upload-form input[type="text"] {
+            padding: 10px; border-radius: 6px; border: 1px solid #3d3d3d;
+            background-color: #121212; color: white; outline: none;
+        }
+        .upload-form input[type="file"] {
+            padding: 10px; background-color: #121212; border-radius: 6px; border: 1px dashed #aaaaaa;
+        }
+        
+        .submit-upload-btn {
+            padding: 12px; background-color: #3ea6ff; color: black;
+            border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px;
+        }
+        .submit-upload-btn:hover { background-color: #65b8ff; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-text"><span>▶</span> Farion</div>
+        </div>
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Search...">
+            <button class="search-btn"><span class="material-symbols-outlined">search</span></button>
+        </div>
+
+        <div class="profile-icons">
+            <!-- Кнопка, которая будет открывать окно загрузки -->
+            <span class="material-symbols-outlined" id="openUploadModal" title="Upload Video">video_call</span>
+            <span class="material-symbols-outlined">notifications</span>
+            <div class="avatar">U</div>
+        </div>
+    </header>
+
+    <!-- Всплывающее окно для загрузки видео -->
+    <div class="modal-overlay" id="uploadModal">
+        <div class="upload-modal">
+            <button class="close-btn" id="closeUploadModal"><span class="material-symbols-outlined">close</span></button>
+            <h2>Upload Video</h2>
+            
+            <form class="upload-form" id="videoForm">
+                <label>Video Title:</label>
+                <input type="text" id="videoTitle" placeholder="Enter an awesome title..." required>
+                
+                <label>Select Video File:</label>
+                <input type="file" id="videoFile" accept="video/mp4,video/x-m4v,video/*" required>
+                
+                <button type="submit" class="submit-upload-btn">Upload to Farion</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Основной контент (Оставил одно видео для примера) -->
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="nav-item"><span class="material-symbols-outlined">home</span><span>Home</span></div>
+        </aside>
+
+        <main class="content">
+            <div class="video-grid">
+                <div class="video-card">
+                    <div style="width:100%; aspect-ratio:16/9; background: #272727; border-radius:12px;"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- === НОВЫЙ JAVASCRIPT === -->
+    <script>
+        // Получаем элементы
+        const modal = document.getElementById('uploadModal');
+        const openBtn = document.getElementById('openUploadModal');
+        const closeBtn = document.getElementById('closeUploadModal');
+        const form = document.getElementById('videoForm');
+
+        // Открыть окно при клике на иконку камеры
+        openBtn.addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+
+        // Закрыть окно при клике на крестик
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        // Обработка нажатия кнопки "Upload"
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); // Останавливаем стандартную перезагрузку страницы
+            
+            const title = document.getElementById('videoTitle').value;
+            const file = document.getElementById('videoFile').files[0];
+
+            if(file) {
+                // Здесь в будущем будет код для отправки файла на сервер
+                alert(`Имитация загрузки успешна!\nНазвание: ${title}\nФайл: ${file.name}\n\nЧтобы это работало по-настоящему, нам понадобится backend (сервер).`);
+                
+                // Очищаем форму и закрываем окно
+                form.reset();
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
