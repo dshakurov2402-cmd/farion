@@ -3,272 +3,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>С Днем Рождения, Камиля!</title>
-    <!-- Подключаем красивые шрифты -->
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <title>Kamilya Shakurova's Sweet 16!</title>
+    <!-- Подключаем уникальные шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Satisfy&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        /* Базовые настройки */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        /* Уникальная цветовая палитра: глубокий коралловый, кремовый и приглушенный бирюзовый (из одежды) */
+        :root {
+            --primary-coral: #ff6b6b;
+            --secondary-cream: #fffdf5;
+            --accent-teal: #2c7c7c;
+            --text-dark: #333;
+            --text-muted: #666;
         }
 
+        /* Общие настройки */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Montserrat', sans-serif;
-            background: linear-gradient(135deg, #ffc3a0 0%, #ffafbd 100%);
-            color: #333;
+            background-color: var(--secondary-cream);
+            color: var(--text-dark);
             overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Уникальный фон (узор) */
+        .page-wrapper {
+            position: relative;
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffbaba' fill-opacity='0.1' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='1'/%3E%3Ccircle cx='13' cy='13' r='1'/%3E%3C/g%3E%3C/svg%3E");
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* Контейнер для конфетти */
-        #confetti-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 9999;
+        /* Шапка с уникальным лого */
+        header {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        /* Главный экран */
+        .logo-box {
+            background-color: var(--primary-coral);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50% 0 50% 0; /* Необычная форма */
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 20px;
+            letter-spacing: 2px;
+        }
+
+        .header-title {
+            font-family: 'Satisfy', cursive;
+            font-size: 30px;
+            color: var(--primary-coral);
+        }
+
+        /* Главная секция - НЕ GRID */
         .hero {
-            height: 100vh;
+            flex: 1;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 20px;
+            padding: 5vh 5%;
             position: relative;
         }
 
-        .age-badge {
-            background-color: #fff;
-            color: #ff6b81;
-            font-size: 24px;
-            font-weight: 600;
-            padding: 10px 20px;
-            border-radius: 50px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            animation: bounce 2s infinite;
+        .balloon-overlay {
+            position: absolute;
+            top: -5vh;
+            right: 5%;
+            font-size: 100px;
+            opacity: 0.15;
+            color: var(--primary-coral);
         }
 
-        h1 {
-            font-family: 'Caveat', cursive;
+        .hero-title {
+            font-family: 'Playfair Display', serif;
             font-size: 5rem;
-            color: #fff;
-            text-shadow: 2px 4px 10px rgba(0,0,0,0.2);
-            margin-bottom: 10px;
-            line-height: 1.2;
-        }
-
-        h2 {
-            font-size: 2rem;
-            color: #fff;
-            font-weight: 400;
-            margin-bottom: 30px;
-        }
-
-        /* Кнопка сюрприза */
-        .surprise-btn {
-            background: #ff6b81;
-            color: white;
-            border: none;
-            padding: 15px 40px;
-            font-size: 1.2rem;
-            font-family: 'Montserrat', sans-serif;
-            border-radius: 30px;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
-            transition: transform 0.3s, box-shadow 0.3s;
-            font-weight: 600;
-        }
-
-        .surprise-btn:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 8px 20px rgba(255, 107, 129, 0.6);
-        }
-
-        /* Секция с поздравлением */
-        .message-section {
-            background-color: rgba(255, 255, 255, 0.9);
-            padding: 60px 20px;
-            text-align: center;
-            border-radius: 30px 30px 0 0;
-            margin-top: -50px;
-            position: relative;
-            z-index: 10;
-        }
-
-        .message-box {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .message-box p {
-            font-size: 1.2rem;
-            line-height: 1.8;
+            color: var(--primary-coral);
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
             margin-bottom: 20px;
-            color: #555;
         }
 
-        /* Галерея */
-        .gallery {
-            padding: 40px 20px 80px;
-            background-color: #fff;
+        .hero-title span {
+            font-family: 'Satisfy', cursive;
+            font-size: 6.5rem;
+            display: block;
+            margin-top: -10px;
         }
 
-        .gallery-title {
-            text-align: center;
-            font-family: 'Caveat', cursive;
-            font-size: 3rem;
-            color: #ff6b81;
+        .hero-msg {
+            max-width: 700px;
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            font-weight: 400;
             margin-bottom: 40px;
         }
 
-        .photo-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            max-width: 1000px;
+        .hero-msg a {
+            color: var(--accent-teal);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* Уникальный разделитель */
+        .divider {
+            height: 100px;
+            position: relative;
+            overflow: hidden;
+            background-color: white;
+            border-top: 10px solid var(--primary-coral);
+            z-index: 5;
+        }
+        .divider svg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            fill: var(--primary-coral);
+        }
+
+        /* Галерея - Динамический, не сетка */
+        .photo-gallery {
+            padding: 80px 5%;
+            background-color: white;
+        }
+
+        .photo-gallery-title {
+            text-align: center;
+            font-family: 'Satisfy', cursive;
+            font-size: 4rem;
+            color: var(--primary-coral);
+            margin-bottom: 60px;
+        }
+
+        .dynamic-photo-layout {
+            display: block; /* Не сетка */
+            max-width: 1200px;
             margin: 0 auto;
         }
 
-        .photo-card {
-            background: #ffe3e3;
-            border-radius: 15px;
-            overflow: hidden;
-            aspect-ratio: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-            color: #ff6b81;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
+        .photo-frame {
+            position: relative;
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.4s ease;
+            max-width: fit-content;
+            margin-bottom: 40px; /* Вертикальный отступ */
         }
 
-        .photo-card:hover {
-            transform: scale(1.05) rotate(2deg);
+        .photo-frame:nth-child(odd) {
+            transform: rotate(-3deg);
+            margin-left: 0;
         }
 
-        /* Анимации */
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-15px); }
-            60% { transform: translateY(-7px); }
+        .photo-frame:nth-child(even) {
+            transform: rotate(3deg);
+            margin-left: auto;
+            margin-right: 0;
         }
+
+        .photo-frame:hover {
+            transform: scale(1.03) rotate(0deg);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .photo-content img {
+            max-width: 350px;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+
+        .photo-caption {
+            font-family: 'Satisfy', cursive;
+            font-size: 1.5rem;
+            color: var(--accent-teal);
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .photo-details {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--secondary-cream);
+            padding: 40px 5%;
+            text-align: center;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        footer p { margin-bottom: 10px; }
+        footer a { color: var(--accent-teal); text-decoration: none; font-weight: 600; }
 
         /* Адаптивность */
         @media (max-width: 768px) {
-            h1 { font-size: 3.5rem; }
-            h2 { font-size: 1.5rem; }
+            .hero-title { font-size: 3.5rem; }
+            .hero-title span { font-size: 4.5rem; }
+            .photo-frame {
+                margin: 0 auto 40px; /* Центрируем и добавляем отступ */
+                max-width: 100%;
+            }
+            .photo-content img { max-width: 100%; width: 100%; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Холст для анимации конфетти -->
-    <canvas id="confetti-canvas"></canvas>
+<div class="page-wrapper">
+    <header>
+        <div class="logo-box">K.S.</div>
+        <div class="header-title">Shakurova's Sweet Sixteen!</div>
+    </header>
 
-    <!-- Главный экран -->
     <section class="hero">
-        <div class="age-badge">Sweet 16</div>
-        <h1>С Днём Рождения,<br>Камиля!</h1>
-        <h2>Шакурова, ты самая лучшая! ✨</h2>
-        <button class="surprise-btn" onclick="startConfetti()">Нажми меня!</button>
+        <div class="balloon-overlay">🎈</div>
+        <h1 class="hero-title">Поздравляем!<br><span>Камиля Шакурова</span></h1>
+        <p class="hero-msg">
+            Дорогая наша Камиля! Шестнадцатилетие — это волшебный возраст. Пусть твои дни будут наполнены творчеством, смехом и радостью. Оставайся такой же яркой, уникальной и целеустремленной. Мы <a onclick="alert('Мы тебя очень любим!')">тебя очень любим!</a> ❤️
+        </p>
     </section>
 
-    <!-- Секция текста -->
-    <section class="message-section">
-        <div class="message-box">
-            <p>Моя любимая сестренка! Поздравляю тебя с твоим шестнадцатилетием! 🎂</p>
-            <p>16 лет — это потрясающий возраст. Пусть каждый твой день будет наполнен радостью, новыми открытиями и верными друзьями. Оставайся такой же яркой, красивой, умной и целеустремленной!</p>
-            <p>Я всегда буду рядом, чтобы поддержать тебя. Люблю тебя до луны и обратно! ❤️</p>
+    <!-- Уникальный разделитель -->
+    <div class="divider">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path d="M0,0 C240,100 480,0 720,100 C960,0 1200,100 1440,0 V100 H0 V0 Z"></path>
+        </svg>
+    </div>
+
+    <!-- Новая галерея с встроенными фото -->
+    <section class="photo-gallery">
+        <h2 class="photo-gallery-title">Наши моменты 🥰</h2>
+        
+        <div class="dynamic-photo-layout">
+            
+            <!-- Фото 1 ( image_0.png )-->
+            <div class="photo-frame">
+                <div class="photo-content">
+                    <img src="data:image/png;base64,...(Base64 данные image_0.png)..." alt="Duckface Dúo">
+                </div>
+                <div class="photo-caption">Double Duckfaces!</div>
+                <div class="photo-details">The funniest friends.</div>
+            </div>
+
+            <!-- Фото 2 ( image_1.png )-->
+            <div class="photo-frame">
+                <div class="photo-content">
+                    <img src="data:image/png;base64,...(Base64 данные image_1.png)..." alt="Peace and Pose">
+                </div>
+                <div class="photo-caption">A full peace of cake!</div>
+                <div class="photo-details">Sweet 16 vibes.</div>
+            </div>
+
+            <!-- Фото 3 ( image_2.png )-->
+            <div class="photo-frame">
+                <div class="photo-content">
+                    <img src="data:image/png;base64,...(Base64 данные image_2.png)..." alt="Karl Lagerfeld Style">
+                </div>
+                <div class="photo-caption">Our Karl Lagerfeld Girl.</div>
+                <div class="photo-details">High fashion goals.</div>
+            </div>
+
         </div>
     </section>
 
-    <!-- Галерея (Сюда ты сможешь вставить ваши фотки) -->
-    <section class="gallery">
-        <h2 class="gallery-title">Наши моменты 📸</h2>
-        <div class="photo-grid">
-            <!-- Чтобы вставить свои фото, замени эмодзи и текст на: <img src="путь-к-фото.jpg" style="width:100%; height:100%; object-fit:cover;"> -->
-            <div class="photo-card">👭</div>
-            <div class="photo-card">🎉</div>
-            <div class="photo-card">🌟</div>
-            <div class="photo-card">💖</div>
-        </div>
-    </section>
+    <footer>
+        <p>Для уникальной Камили Шакуровой с любовью.</p>
+        <p>Этот сайт - твой собственный, без скачивания!</p>
+    </footer>
+</div>
 
-    <!-- Скрипт для создания эффекта конфетти -->
-    <script>
-        const canvas = document.getElementById('confetti-canvas');
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+<script>
+    /* JavaScript для интерактивности */
+    /* Добавим эффект мягкого "движения" для фото-рамок при прокрутке */
+    const frames = document.querySelectorAll('.photo-frame');
 
-        let particles = [];
-        let isConfettiRunning = false;
-
-        function startConfetti() {
-            if (isConfettiRunning) return;
-            isConfettiRunning = true;
-            
-            // Создаем частицы
-            for (let i = 0; i < 150; i++) {
-                particles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height - canvas.height,
-                    r: Math.random() * 6 + 2,
-                    dx: Math.random() * 4 - 2,
-                    dy: Math.random() * 4 + 2,
-                    color: `hsl(${Math.random() * 360}, 100%, 70%)`,
-                    tilt: Math.random() * 10
-                });
-            }
-            animateConfetti();
-            
-            // Останавливаем через 3 секунды
-            setTimeout(() => {
-                isConfettiRunning = false;
-            }, 3000);
-        }
-
-        function animateConfetti() {
-            requestAnimationFrame(animateConfetti);
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            particles.forEach((p, index) => {
-                p.tilt += 0.1;
-                p.y += p.dy;
-                p.x += Math.sin(p.tilt) * 2;
-
-                ctx.beginPath();
-                ctx.lineWidth = p.r;
-                ctx.strokeStyle = p.color;
-                ctx.moveTo(p.x + p.tilt + p.r, p.y);
-                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r);
-                ctx.stroke();
-
-                // Удаляем улетевшие частицы, если конфетти больше не генерируется
-                if (p.y > canvas.height && !isConfettiRunning) {
-                    particles.splice(index, 1);
-                } else if (p.y > canvas.height) {
-                    p.y = -10;
-                    p.x = Math.random() * canvas.width;
-                }
-            });
-        }
-
-        // Обновляем размер холста при ресайзе окна
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+    window.addEventListener('scroll', () => {
+        const scrollPercent = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+        frames.forEach((frame, index) => {
+            const motionFactor = index % 2 === 0 ? -15 : 15; // Движение влево или вправо
+            const targetX = scrollPercent * motionFactor;
+            frame.style.transform = `translateX(${targetX}px) rotate(${index % 2 === 0 ? -3 : 3}deg)`;
         });
-    </script>
+    });
+</script>
+
 </body>
 </html>
