@@ -1,171 +1,273 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Farion</title>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <title>С Днем Рождения, Камиля!</title>
+    <!-- Подключаем красивые шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        /* Базовые настройки из предыдущего шага */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: #0f0f0f; color: #ffffff; overflow-x: hidden; }
-
-        header { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background-color: #0f0f0f; position: fixed; width: 100%; top: 0; z-index: 100; border-bottom: 1px solid #272727; }
-        .logo-container { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        .logo-text { font-size: 24px; font-weight: bold; letter-spacing: -1px; }
-        .logo-text span { color: #ff0000; }
-        
-        .search-bar { display: flex; align-items: center; flex-grow: 1; max-width: 600px; margin: 0 40px; }
-        .search-bar input { width: 100%; padding: 10px 20px; border-radius: 20px 0 0 20px; border: 1px solid #303030; background-color: #121212; color: white; outline: none; }
-        .search-btn { padding: 10px 20px; border-radius: 0 20px 20px 0; border: 1px solid #303030; background-color: #222222; color: white; cursor: pointer; }
-        
-        .profile-icons { display: flex; gap: 20px; align-items: center; }
-        .profile-icons span { cursor: pointer; }
-        .profile-icons span:hover { color: #aaaaaa; }
-        .avatar { width: 32px; height: 32px; border-radius: 50%; background-color: #ff0000; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; }
-
-        .main-container { display: flex; margin-top: 60px; }
-        .sidebar { width: 240px; background-color: #0f0f0f; height: calc(100vh - 60px); position: fixed; padding-top: 10px; }
-        .nav-item { display: flex; align-items: center; gap: 20px; padding: 12px 20px; cursor: pointer; border-radius: 10px; margin: 0 10px; }
-        .nav-item:hover { background-color: #272727; }
-        
-        .content { margin-left: 240px; padding: 20px; width: 100%; }
-        .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-        
-        /* === НОВЫЙ CSS ДЛЯ ОКНА ЗАГРУЗКИ === */
-        
-        /* Затемнение фона */
-        .modal-overlay {
-            display: none; /* Скрыто по умолчанию */
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(0, 0, 0, 0.8);
-            z-index: 1000;
-            justify-content: center; align-items: center;
+        /* Базовые настройки */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        /* Само окно */
-        .upload-modal {
-            background-color: #212121;
-            padding: 30px;
-            border-radius: 12px;
-            width: 400px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ffc3a0 0%, #ffafbd 100%);
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Контейнер для конфетти */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Главный экран */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
             position: relative;
         }
 
-        .upload-modal h2 { margin-bottom: 20px; border-bottom: 1px solid #3d3d3d; padding-bottom: 10px; }
-        
-        .close-btn {
-            position: absolute; top: 20px; right: 20px;
-            cursor: pointer; background: none; border: none; color: white;
+        .age-badge {
+            background-color: #fff;
+            color: #ff6b81;
+            font-size: 24px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: bounce 2s infinite;
         }
-        .close-btn:hover { color: #ff0000; }
 
-        /* Форма внутри окна */
-        .upload-form { display: flex; flex-direction: column; gap: 15px; }
-        .upload-form label { font-size: 14px; color: #aaaaaa; }
-        .upload-form input[type="text"] {
-            padding: 10px; border-radius: 6px; border: 1px solid #3d3d3d;
-            background-color: #121212; color: white; outline: none;
+        h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 5rem;
+            color: #fff;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+            margin-bottom: 10px;
+            line-height: 1.2;
         }
-        .upload-form input[type="file"] {
-            padding: 10px; background-color: #121212; border-radius: 6px; border: 1px dashed #aaaaaa;
-        }
-        
-        .submit-upload-btn {
-            padding: 12px; background-color: #3ea6ff; color: black;
-            border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px;
-        }
-        .submit-upload-btn:hover { background-color: #65b8ff; }
 
+        h2 {
+            font-size: 2rem;
+            color: #fff;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        /* Кнопка сюрприза */
+        .surprise-btn {
+            background: #ff6b81;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: 600;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 107, 129, 0.6);
+        }
+
+        /* Секция с поздравлением */
+        .message-section {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 30px 30px 0 0;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .message-box {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .message-box p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Галерея */
+        .gallery {
+            padding: 40px 20px 80px;
+            background-color: #fff;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 3rem;
+            color: #ff6b81;
+            margin-bottom: 40px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .photo-card {
+            background: #ffe3e3;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #ff6b81;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .photo-card:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        /* Анимации */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 { font-size: 3.5rem; }
+            h2 { font-size: 1.5rem; }
+        }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo-container">
-            <div class="logo-text"><span>▶</span> Farion</div>
+    <!-- Холст для анимации конфетти -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="age-badge">Sweet 16</div>
+        <h1>С Днём Рождения,<br>Камиля!</h1>
+        <h2>Шакурова, ты самая лучшая! ✨</h2>
+        <button class="surprise-btn" onclick="startConfetti()">Нажми меня!</button>
+    </section>
+
+    <!-- Секция текста -->
+    <section class="message-section">
+        <div class="message-box">
+            <p>Моя любимая сестренка! Поздравляю тебя с твоим шестнадцатилетием! 🎂</p>
+            <p>16 лет — это потрясающий возраст. Пусть каждый твой день будет наполнен радостью, новыми открытиями и верными друзьями. Оставайся такой же яркой, красивой, умной и целеустремленной!</p>
+            <p>Я всегда буду рядом, чтобы поддержать тебя. Люблю тебя до луны и обратно! ❤️</p>
         </div>
-        
-        <div class="search-bar">
-            <input type="text" placeholder="Search...">
-            <button class="search-btn"><span class="material-symbols-outlined">search</span></button>
+    </section>
+
+    <!-- Галерея (Сюда ты сможешь вставить ваши фотки) -->
+    <section class="gallery">
+        <h2 class="gallery-title">Наши моменты 📸</h2>
+        <div class="photo-grid">
+            <!-- Чтобы вставить свои фото, замени эмодзи и текст на: <img src="путь-к-фото.jpg" style="width:100%; height:100%; object-fit:cover;"> -->
+            <div class="photo-card">👭</div>
+            <div class="photo-card">🎉</div>
+            <div class="photo-card">🌟</div>
+            <div class="photo-card">💖</div>
         </div>
+    </section>
 
-        <div class="profile-icons">
-            <!-- Кнопка, которая будет открывать окно загрузки -->
-            <span class="material-symbols-outlined" id="openUploadModal" title="Upload Video">video_call</span>
-            <span class="material-symbols-outlined">notifications</span>
-            <div class="avatar">U</div>
-        </div>
-    </header>
-
-    <!-- Всплывающее окно для загрузки видео -->
-    <div class="modal-overlay" id="uploadModal">
-        <div class="upload-modal">
-            <button class="close-btn" id="closeUploadModal"><span class="material-symbols-outlined">close</span></button>
-            <h2>Upload Video</h2>
-            
-            <form class="upload-form" id="videoForm">
-                <label>Video Title:</label>
-                <input type="text" id="videoTitle" placeholder="Enter an awesome title..." required>
-                
-                <label>Select Video File:</label>
-                <input type="file" id="videoFile" accept="video/mp4,video/x-m4v,video/*" required>
-                
-                <button type="submit" class="submit-upload-btn">Upload to Farion</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Основной контент (Оставил одно видео для примера) -->
-    <div class="main-container">
-        <aside class="sidebar">
-            <div class="nav-item"><span class="material-symbols-outlined">home</span><span>Home</span></div>
-        </aside>
-
-        <main class="content">
-            <div class="video-grid">
-                <div class="video-card">
-                    <div style="width:100%; aspect-ratio:16/9; background: #272727; border-radius:12px;"></div>
-                </div>
-            </div>
-        </main>
-    </div>
-
-    <!-- === НОВЫЙ JAVASCRIPT === -->
+    <!-- Скрипт для создания эффекта конфетти -->
     <script>
-        // Получаем элементы
-        const modal = document.getElementById('uploadModal');
-        const openBtn = document.getElementById('openUploadModal');
-        const closeBtn = document.getElementById('closeUploadModal');
-        const form = document.getElementById('videoForm');
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
 
-        // Открыть окно при клике на иконку камеры
-        openBtn.addEventListener('click', () => {
-            modal.style.display = 'flex';
-        });
+        let particles = [];
+        let isConfettiRunning = false;
 
-        // Закрыть окно при клике на крестик
-        closeBtn.addEventListener('click', () => {
-            modal.style.display = 'none';
-        });
-
-        // Обработка нажатия кнопки "Upload"
-        form.addEventListener('submit', (e) => {
-            e.preventDefault(); // Останавливаем стандартную перезагрузку страницы
+        function startConfetti() {
+            if (isConfettiRunning) return;
+            isConfettiRunning = true;
             
-            const title = document.getElementById('videoTitle').value;
-            const file = document.getElementById('videoFile').files[0];
-
-            if(file) {
-                // Здесь в будущем будет код для отправки файла на сервер
-                alert(`Имитация загрузки успешна!\nНазвание: ${title}\nФайл: ${file.name}\n\nЧтобы это работало по-настоящему, нам понадобится backend (сервер).`);
-                
-                // Очищаем форму и закрываем окно
-                form.reset();
-                modal.style.display = 'none';
+            // Создаем частицы
+            for (let i = 0; i < 150; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 2,
+                    dx: Math.random() * 4 - 2,
+                    dy: Math.random() * 4 + 2,
+                    color: `hsl(${Math.random() * 360}, 100%, 70%)`,
+                    tilt: Math.random() * 10
+                });
             }
+            animateConfetti();
+            
+            // Останавливаем через 3 секунды
+            setTimeout(() => {
+                isConfettiRunning = false;
+            }, 3000);
+        }
+
+        function animateConfetti() {
+            requestAnimationFrame(animateConfetti);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach((p, index) => {
+                p.tilt += 0.1;
+                p.y += p.dy;
+                p.x += Math.sin(p.tilt) * 2;
+
+                ctx.beginPath();
+                ctx.lineWidth = p.r;
+                ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x + p.tilt + p.r, p.y);
+                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r);
+                ctx.stroke();
+
+                // Удаляем улетевшие частицы, если конфетти больше не генерируется
+                if (p.y > canvas.height && !isConfettiRunning) {
+                    particles.splice(index, 1);
+                } else if (p.y > canvas.height) {
+                    p.y = -10;
+                    p.x = Math.random() * canvas.width;
+                }
+            });
+        }
+
+        // Обновляем размер холста при ресайзе окна
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
         });
     </script>
 </body>
